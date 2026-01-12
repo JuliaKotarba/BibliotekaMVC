@@ -1,0 +1,35 @@
+﻿@model AppSurvey.Models.Survey
+
+<h2>Nowa Ankieta</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group mb-3">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <h4>Pytania</h4>
+    <div id="questionsContainer">
+        <input type="text" name="questions" class="form-control mb-2" placeholder="Wpisz pytanie" />
+    </div>
+
+    <button type="button" id="addQuestion" class="btn btn-secondary mb-3">Dodaj kolejne pytanie</button>
+
+    <button type="submit" class="btn btn-success">Zapisz ankietę</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('addQuestion').addEventListener('click', function() {
+            var container = document.getElementById('questionsContainer');
+            var input = document.createElement('input');
+            input.type = 'text';
+            input.name = 'questions';
+            input.className = 'form-control mb-2';
+            input.placeholder = 'Wpisz pytanie';
+            container.appendChild(input);
+        });
+    </script>
+}
